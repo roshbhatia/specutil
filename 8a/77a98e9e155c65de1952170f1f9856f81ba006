@@ -1,0 +1,21 @@
+skills/discover-deps/SKILL.md
+  s_58a95a8abf8598::t_2b5d6c7c50fa71 3,5,32,34,36-37,40,42,44
+skills/review-change/SKILL.md
+  s_58a95a8abf8598::t_b4b4ca9dfd2008 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8a77a98e9e155c65de1952170f1f9856f81ba006",
+  "prompts": {},
+  "sessions": {
+    "s_58a95a8abf8598": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28039-1ab6-7880-bdd0-4286aa3cea2f",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "Roshan Bhatia <rshnbhatia@gmail.com>"
+    }
+  }
+}
