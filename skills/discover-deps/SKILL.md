@@ -1,8 +1,8 @@
 ---
 name: discover-deps
-description: Discover and suggest inter-change dependency edges using specutil graph --suggest, optionally powered by an AI harness. Use when the user wants to find implied dependencies, asks "what depends on what", or needs to map relationships between changes before planning a sync.
+description: Find candidate ordering constraints between OpenSpec changes using shared capabilities or a configured suggestion provider. Review the evidence before recording an edge.
 license: MIT
-compatibility: Requires the specutil binary on PATH. AI harness (claude, gemini, codex, pi) is optional but improves coverage beyond capability heuristics.
+compatibility: Requires specutil on PATH. Semantic suggestions also require an installed suggestion provider.
 allowed-tools: Bash(specutil:*) AskUserQuestion
 metadata:
   author: specutil
@@ -29,27 +29,19 @@ specutil graph --suggest
 This finds changes that share capabilities, where one change adds a capability
 and another modifies it, a dependency is implied. Review the output.
 
-### 2. AI-powered discovery (optional, recommended)
+### 2. Optional semantic suggestions
 
-If an AI harness is available, run semantic analysis too:
+When semantic analysis is wanted, select an installed suggestion provider. For the optional command provider, pass an executable configured to handle its prompt and return the expected JSON.
 
-```bash
-# Pick the harness matching your environment
-specutil graph --suggest --harness claude
-specutil graph --suggest --harness gemini
-specutil graph --suggest --harness codex
-specutil graph --suggest --harness pi
+```sh
+specutil graph --suggest --provider command --command my-agent
 ```
 
-The harness reads all change proposals and suggests edges based on semantic
-relationships (API usage, data flow, shared concerns) that heuristics miss. Both
-modes output a `SuggestReport` JSON with `candidates`; each candidate has `from`
-(prerequisite), `to` (dependent), and `capability` (reason).
+Both the heuristic and provider results use `candidates`. Each candidate names the prerequisite in `from`, the dependent change in `to`, and the reason in `capability`.
 
-### 3. Review with user
+### 3. Review the candidates
 
-Summarize the candidates, group by: edges not already in `openspec/specutil.yaml`,
-show from → to with reason. Use AskUserQuestion to confirm before writing.
+Show new edges with their evidence. A request to discover dependencies ends with the proposed edges. If the user asks to apply particular edges, use that selection.
 
 ### 4. Apply accepted edges
 
@@ -86,5 +78,4 @@ Confirm the new edges appear and there are no cycles (reported as warnings).
 - Never add a self-edge (from == to).
 - Never add an edge that creates a cycle, `specutil graph` reports cycles as
   warnings; if you see one after applying, remove the offending edge.
-- Always confirm with the user before writing to `openspec/specutil.yaml`.
 - Show the `capability` field (reason string) to help users evaluate each edge.

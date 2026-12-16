@@ -1,6 +1,6 @@
 ---
 name: review-change
-description: Run a human review of a spec change and its code in the browser, then fold the result back into the change. Opens the annotated work graph and working-tree diff with `specutil web`, ingests the reviewer's exported feedback with `specutil review ingest`, and acts on the brief. Use when the user wants to review a plan, change, or diff, asks for feedback on a proposal, says "let me look at this before you build it", or asks what a reviewer said.
+description: Collect a human review of an OpenSpec change and its diff in the specutil browser view. Import the exported feedback and check whether the verdict covers the current revision.
 license: MIT
 compatibility: Requires the specutil binary on PATH and a browser on the machine. No network access and no MCP server needed.
 allowed-tools: Bash(specutil:*) Bash(pbpaste) Bash(git:*) Read Edit AskUserQuestion
